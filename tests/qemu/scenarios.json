@@ -243,6 +243,24 @@
     ]
   },
   {
+    "name": "vendor-nvidia-vera",
+    "event": "ras/non_standard_event",
+    "table": "nvidia_vera_ns_event",
+    "producer": "ghes-nvidia-vera",
+    "expected": {
+      "event_type": 5,
+      "event_sub_type": 0,
+      "event_context_count": 1
+    },
+    "expected_contains": {
+      "signature": ["PCIe"]
+    },
+    "registers": [
+      [4096, 1], [4104, 2], [4112, 3], [4120, 4],
+      [4128, 5], [4136, 6], [4144, 7], [8589938744, 8], [8104, 4303355904]
+    ]
+  },
+  {
     "name": "vendor-yitian",
     "event": "ras/non_standard_event",
     "table": "yitian_ddr_reg_dump_event",

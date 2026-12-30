@@ -682,12 +682,19 @@ def block_error_smoke(results, build, environment):
 
 def check_nvidia_registers(scenario: dict, output: str) -> None:
     """Check the complete ordered register dump, including 64-bit values."""
+    if scenario["name"] == "vendor-nvidia-grace":
+        count = "Number of Registers: 32"
+        label, digits = "Reg", "x"
+    else:
+        count = "context[0]_entries: 9"
+        label, digits = "context[0].reg", "016x"
+
     lines = output.splitlines()
-    registers = [line.strip() for line in lines if "Reg[" in line]
-    expected = [f"Reg[{i}]: addr=0x{addr:x} val=0x{val:x}"
+    registers = [line.strip() for line in lines if "reg[" in line.lower()]
+    expected = [f"{label}[{i}]: addr=0x{addr:{digits}} val=0x{val:{digits}}"
                 for i, (addr, val) in enumerate(scenario["registers"])]
 
-    if lines.count("Number of Registers: 32") != 1 or registers != expected:
+    if lines.count(count) != 1 or registers != expected:
         raise RuntimeError("Unexpected NVIDIA register count or values")
 
 
@@ -1288,7 +1295,7 @@ class RecordedScenario:
 
             self.evidence["sqlite_count"] = len(self.evidence["rows"])
 
-            if name == "vendor-nvidia-grace":
+            if name in ("vendor-nvidia-grace", "vendor-nvidia-vera"):
                 check_nvidia_registers(self.scenario, read_text(self.paths["log"]))
 
             if self.scenario.get("producer") == "pfa":
