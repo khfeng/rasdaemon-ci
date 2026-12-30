@@ -304,8 +304,8 @@ totals; they do not indicate a failed test.
      - Jaguar payload 0 fixture; additional payload layouts remain untested.
    * - nvidia-ns-decode
      - aarch64
-     - NVIDIA non-standard fixture and decoded fields; broader format coverage
-       remains to be audited.
+     - Grace CMET-INFO via GHES. Check SQLite event fields and verify all 32
+       ordered register pairs in the daemon log. Vera remains untested.
    * - yitian-ns-decode
      - aarch64
      - Yitian DDR fixture and register dump; other event types remain untested.

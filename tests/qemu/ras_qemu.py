@@ -1299,6 +1299,11 @@ class VirtualMachine:
             if "cper" in scenario:
                 guid = scenario["cper"]["guid"]
                 payload = bytes.fromhex(scenario["cper"]["payload"])
+            elif scenario.get("producer") == "ghes-nvidia-grace":
+                guid = "6d5244f2-2712-11ec-bea7-cb3fdb95c786"
+                pairs = scenario["registers"]
+                payload = struct.pack("<16sHHBBBxQ", b"CMET-INFO", 1, 17, 2, 0, len(pairs), 0)
+                payload += b"".join(struct.pack("<QQ", *pair) for pair in pairs)
             elif name == "ghes-arm":
                 # Encode MPIDR explicitly: older arm helpers accept --mpidr
                 # but serialize a different argument, silently targeting CPU0.

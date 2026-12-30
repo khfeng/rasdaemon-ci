@@ -36,7 +36,7 @@ FEATURES = {
     "memory-row-ce-pfa": ("aarch64", ["consumer-memory-row-ce-pfa"]),
     "mysql": ("x86_64", ["consumer-mysql"]),
     "non-standard": ("aarch64", ["ghes-pci-bus", "ghes-unknown"]),
-    "nvidia-ns-decode": ("aarch64", ["vendor-nvidia"]),
+    "nvidia-ns-decode": ("aarch64", ["vendor-nvidia-grace"]),
     "openbmc-unified-sel": ("aarch64", ["consumer-arm-sel", "consumer-openbmc-unified-sel"]),
     "page-isolation": ("aarch64", ["consumer-memory-ce-pfa",
                                     "consumer-memory-row-ce-pfa"]),
